@@ -1,0 +1,14 @@
+.card-container {
+  min-height: 100vh;
+  background: url("/assets/back.jpg") no-repeat center center fixed;
+
+  background-size: cover;
+  position: relative;
+  z-index: 0;
+}
+
+app-header,
+router-outlet {
+  position: relative;
+  z-index: 1;
+}

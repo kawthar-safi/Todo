@@ -1,0 +1,55 @@
+<div class="home">
+  <form class="add-form" (ngSubmit)="addTask()">
+    <button type="submit">Add</button>
+    <input
+      type="text"
+      [(ngModel)]="newTask"
+      placeholder="What needs to be done? "
+      name="task"
+      required
+    />
+  </form>
+  <div>
+    <div class="card-container">
+      <!-- Today Task -->
+      <div class="Today-Task-card">
+        <p>Today Task</p>
+        <ul class="task-list">
+          <ng-container *ngFor="let task of tasks">
+            <li *ngIf="!task.completed">
+              <span>{{ task.title }}</span>
+              <div class="actions">
+                <button (click)="completeTask(task.id!)">✔</button>
+                <button class="delete" (click)="deleteTask(task.id!)">🗑</button>
+              </div>
+            </li>
+          </ng-container>
+        </ul>
+      </div>
+
+      <!-- Section فيه Quotes + Calendar + Upcoming -->
+      <div class="side-section">
+        <div class="quote-calender">
+          <div *ngIf="todayQuote" class="quote-card">
+            <p class="quote">{{ todayQuote!.quote }}</p>
+            <p>- {{ todayQuote!.author }}</p>
+          </div>
+
+          <div class="calendar-card">
+            <mat-calendar [(selected)]="selectedDate"></mat-calendar>
+          </div>
+        </div>
+        <div class="Task-card">
+          <p>Completed Task</p>
+          <ul class="task-list">
+            <ng-container *ngFor="let task of tasks">
+              <li *ngIf="task.completed">
+                <span>{{ task.title }}</span>
+              </li>
+            </ng-container>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
